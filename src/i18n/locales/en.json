@@ -1,0 +1,151 @@
+{
+    "common": {
+        "welcome": "Welcome"
+    },
+    "auth": {
+        "login": "Login",
+        "subTitle": "Sign in to connect, collaborate, and grow.",
+        "full_name": "Full Name",
+        "email": "Email",
+        "email_placeholder": "Enter your email",
+        "password": "Password",
+        "password_placeholder": "Enter your password",
+        "forgotPassword": "Forgot Password?",
+        "btn_signin": "Login",
+        "reset_password_title": "Reset Password",
+        "change_password": "Change Password",
+        "current_password": "Current Password",
+        "new_password": "New Password",
+        "fullName_placeholder": "Enter your full name",
+        "current_password_placeholder": "Enter current password",
+        "new_password_placeholder": "Enter new password",
+        "confirm_new_password": "Confirm New Password",
+        "confirm_new_password_placeholder": "Confirm new password",
+        "logout": "Log out"
+    },
+    "forgot": {
+        "title": "Forgot Password"
+    },
+    "verifyOtp": {
+        "title": "Verify Otp",
+        "subTitle": "We have sent the code to email",
+        "resendTimer": "Resend code in",
+        "not_received_code": "Didn’t receive the code?",
+        "resend_code": "Resend Code"
+    },
+    "validation": {
+        "email_invalid": "Enter a valid email",
+        "email_required": "Email is required",
+        "password_min": "Minimum 8 characters",
+        "password_required": "Password is required",
+        "new_password_required": "New Password required",
+        "not_same": "New password cannot be the same as current password",
+        "current_password_required": "Current Password required",
+        "password_regex": "Password must contain upper, lower, number & special character",
+        "confirm_password_required": "Confirm password required",
+        "password_match": "Passwords do not match",
+        "otp_required": "OTP is required",
+        "otp_max": "OTP must be exactly 5 digits",
+        "valid_fullName": "Enter valid full name",
+        "fullName_required": "Full Name is required",
+        "valid_phone_number": "Enter valid phone number",
+        "phone_number_required": "Phone number is required",
+        "address_required": "Home address required",
+        "dob_required": "Date of birth is required",
+        "temperature_required": "Enter the temperature reading"
+    },
+    "home": {
+        "title1": "Job Status",
+        "title2": "My Jobs",
+        "tab1": "New Requests",
+        "tab2": "Active",
+        "tab3": "Completed",
+        "items": "Items",
+        "item":"Item",
+        "from": "From",
+        "pickup": "Pickup",
+        "delivery": "Delivery",
+        "view_more": "View More Detail"
+    },
+    "checklist": {
+        "title": "Pre-Duty Safety Checklist",
+        "title1": "Vehicle Safety & Readiness",
+        "subTitle1": "Perform a quick and thorough check to ensure the vehicle is roadworthy.",
+        "title2": "HIPAA & Security Compliance",
+        "subTitle2": "These items are essential for protecting Protected Health Information (PHI) and maintaining liability coverage.",
+        "title3": "Medical Equipment & Biohazard Safety",
+        "q1": "Are the headlights, tail lights, turn signals, and brake lights working properly?",
+        "q2": "Are the tires properly inflated with no visible damage or excessive wear?",
+        "q3": "Are all mirrors properly adjusted and the windshield clean and free of obstructions?",
+        "q4": "Confirm that the vehicle will remain locked whenever PHI is present.",
+        "q5": "Are all medical packages and PHI containers stored in a secure, non-visible area (e.g., the trunk)?",
+        "q6": "Are you carrying your ID badge?",
+        "q7": "Is a medical-grade biohazard spill kit present in the vehicle and easily accessible?",
+        "q8": "Are the insulated transport containers clean and the temperature-monitoring devices (if required) functioning properly?",
+        "q9": "Are disposable gloves, masks, and hand sanitizer available in the vehicle?",
+        "q10": "Are extra leakproof bags and absorbent materials available for emergency repacking?",
+        "yes": "Yes",
+        "no": "No"
+    },
+    "request": {
+        "requests": "Requests",
+        "pickup_confirmation": "Pickup Confirmation",
+        "delivery_items": "Delivery Items",
+        "item": "Item",
+        "name": "Name",
+        "specimen_type": "Specimen Type",
+        "accession": "Accession/Specimen ID",
+        "drop_off": "Drop off location",
+        "more_details": "More Details",
+        "urgency_level": "Urgency Level",
+        "temperature_requirement": "Temperature Requirement",
+        "vehicle_requirements": "Vehicle Requirements",
+        "number_of_bags": "Number of containers or bags"
+    },
+    "proof": {
+        "title1": "Required Proof of Pickup",
+        "title2": "Required Proof of Delivery",
+        "all_item_details": "All Item Details",
+        "photo_of_seal": "Photo of Seal",
+        "barcode_scan": "Barcode Scan",
+        "barcode_scanned": "Barcode Scanned",
+        "add_note": "Add note",
+        "recipient_signature": "Recipient Signature",
+        "or": "Or",
+        "drop_off_photo": "Drop Off Photo"
+    },
+    "route": {
+        "start_route": "Start Route",
+        "fill_in_the_details": "Please Fill in the Details Below",
+        "temperature_reading": "Temperature Reading",
+        "status": "Status",
+        "reason": "Reason",
+        "provide_reason": "Please provide reason for not deliver",
+        "item_detail": "Item Detail"
+    },
+    "user_profile": {
+        "edit_profile": "Edit Profile",
+        "contact_number": "Contact Number",
+        "home_address": "Home Address",
+        "dob": "Date of Birth",
+        "contact_number_placeholder": "Enter contact number",
+        "home_address_placeholder": "Enter home address",
+        "dob_placeholder": "Select"
+    },
+    "notification": {
+        "title": "Notifications"
+    },
+    "action": {
+        "submit": "Submit",
+        "verify": "Verify OTP",
+        "accept": "Accept",
+        "done": "Done",
+        "confirm_pickup": "Confirm Pickup",
+        "deliver": "Deliver",
+        "not_deliver": "Not Deliver",
+        "clear": "Clear",
+        "save": "Save",
+        "cancel": "Cancel",
+        "go_back": "Go back"
+    }
+}
