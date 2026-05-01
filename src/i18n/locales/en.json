@@ -1,6 +1,8 @@
 {
     "common": {
-        "welcome": "Welcome"
+        "welcome": "Welcome",
+        "reliable_tracking": "Reliable Tracking",
+        "secure_logistics": "Secure Logistics"
     },
     "auth": {
         "login": "Login",
@@ -11,11 +13,15 @@
         "password": "Password",
         "password_placeholder": "Enter your password",
         "forgotPassword": "Forgot Password?",
+        "forgotPin": "Forgot PIN",
         "btn_signin": "Login",
         "reset_password_title": "Reset Password",
         "change_password": "Change Password",
         "current_password": "Current Password",
         "new_password": "New Password",
+        "setPin": "Set PIN",
+        "enterPin": "Enter PIN",
+        "verifyPin": "Verify PIN",
         "fullName_placeholder": "Enter your full name",
         "current_password_placeholder": "Enter current password",
         "new_password_placeholder": "Enter new password",
@@ -34,6 +40,8 @@
         "resend_code": "Resend Code"
     },
     "validation": {
+        "invalid": "Invalid",
+        "wrong_pin": "You entered wrong PIN",
         "email_invalid": "Enter a valid email",
         "email_required": "Email is required",
         "password_min": "Minimum 8 characters",
@@ -45,7 +53,9 @@
         "confirm_password_required": "Confirm password required",
         "password_match": "Passwords do not match",
         "otp_required": "OTP is required",
-        "otp_max": "OTP must be exactly 5 digits",
+        "otp_max": "OTP must be exactly 6 digits",
+        "pin_required": "PIN required",
+        "pin_max": "PIN must be exactly 6 digit",
         "valid_fullName": "Enter valid full name",
         "fullName_required": "Full Name is required",
         "valid_phone_number": "Enter valid phone number",

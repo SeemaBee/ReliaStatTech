@@ -1,8 +1,10 @@
-import { RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RouteProp } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 export type StackParamList = {
   Splash: undefined;
+  SetPin: undefined;
+  VerifyPin: undefined;
   OnboardingNavigation: undefined;
   Login: undefined;
   ForgotPassword: undefined;

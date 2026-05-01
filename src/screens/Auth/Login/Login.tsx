@@ -1,24 +1,34 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Keyboard, Platform, TextInput, TouchableOpacity, View } from 'react-native';
-import { Formik, FormikProps } from 'formik';
-import { AppNavigationProp } from 'common/types/navigationTypes';
-import Container from 'common/components/container';
-import CustomText from 'common/components/text';
-import { Input } from 'common/components/input';
-import Button from 'common/components/button';
-import { useTranslation } from 'react-i18next';
-import { LoginSchema } from 'utils/validationSchemas';
-import useStyles from './Login.styles';
-import { checkBiometricAvailability, triggerBiometricPrompt } from 'utils/biometrics';
-import Loader from 'common/components/loader';
-import { loginAPI } from 'api/auth/authAPI';
-import Toast from 'react-native-simple-toast';
-import { LoginFormValues } from 'utils/constant';
-import { useDispatch } from 'react-redux';
-import { setToken, setUser } from 'redux/features/authSlice';
-import { LocalDB } from 'services/database';
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Alert,
+  Keyboard,
+  Platform,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Formik, FormikProps } from "formik";
+import { AppNavigationProp } from "common/types/navigationTypes";
+import Container from "common/components/container";
+import CustomText from "common/components/text";
+import { Input } from "common/components/input";
+import Button from "common/components/button";
+import { useTranslation } from "react-i18next";
+import { LoginSchema } from "utils/validationSchemas";
+import useStyles from "./Login.styles";
+import {
+  checkBiometricAvailability,
+  triggerBiometricPrompt,
+} from "utils/biometrics";
+import Loader from "common/components/loader";
+import { loginAPI } from "api/auth/authAPI";
+import Toast from "react-native-simple-toast";
+import { LoginFormValues } from "utils/constant";
+import { useDispatch } from "react-redux";
+import { setToken, setUser } from "redux/features/authSlice";
+import { LocalDB } from "services/database";
 interface LoginProps {
-  navigation: AppNavigationProp<'Login'>;
+  navigation: AppNavigationProp<"Login">;
 }
 
 const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
@@ -32,8 +42,7 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
   const formikRef = useRef<FormikProps<LoginFormValues> | null>(null);
 
   const checkBiometric = async () => {
-    const { available, biometryType } =
-      await checkBiometricAvailability();
+    const { available, biometryType } = await checkBiometricAvailability();
     // console.log(available);
     // console.log(biometryType)
 
@@ -47,8 +56,8 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
   }, []);
 
   const initialValues = {
-    email: '',
-    password: '',
+    email: "",
+    password: "",
   };
 
   const handleSignIn = async (values: LoginFormValues) => {
@@ -58,24 +67,35 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
       const data = {
         email: values.email,
         password: values.password,
-        device_name: Platform.OS,
-        fcm_token: '',
-      }
+        device_type: Platform.OS,
+        fcm_token: "",
+      };
       const response = await loginAPI(data);
       // console.log(response, "====>Response");
       if (response?.success) {
         const { token, user } = response?.data;
-        Toast.showWithGravity(response?.message || "Login successful", Toast.LONG, Toast.BOTTOM);
-        await LocalDB.setMany({ authToken: token, userData: JSON.stringify(user) });
+        Toast.showWithGravity(
+          response?.message || "Login successful",
+          Toast.LONG,
+          Toast.BOTTOM,
+        );
+        await LocalDB.setMany({
+          authToken: token,
+          userData: JSON.stringify(user),
+        });
         dispatch(setUser(user));
         dispatch(setToken(token));
         navigation.reset({
           index: 0,
-          routes: [{ name: 'DashboardNavigation' }],
+          routes: [{ name: "SetPin" }],
         });
       }
     } catch (error: any) {
-      Toast.showWithGravity(error?.message || "Something went wrong", Toast.LONG, Toast.BOTTOM);
+      Toast.showWithGravity(
+        error?.message || "Something went wrong",
+        Toast.LONG,
+        Toast.BOTTOM,
+      );
       console.log("Error:-", error);
     } finally {
       setLoader(false);
@@ -84,7 +104,7 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
 
   const handleBiometricLogin = async () => {
     if (!biometricAvailable) {
-      Alert.alert('Biometrics not available on this device');
+      Alert.alert("Biometrics not available on this device");
       return;
     }
 
@@ -101,25 +121,28 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
           dispatch(setToken(token));
           navigation.reset({
             index: 0,
-            routes: [{ name: 'DashboardNavigation' }],
+            routes: [{ name: "DashboardNavigation" }],
           });
         } else {
-          Alert.alert("Error", "No saved session found. Please log in with email and password first.");
+          Alert.alert(
+            "Error",
+            "No saved session found. Please log in with email and password first.",
+          );
         }
       } catch (error) {
         console.log("Storage error:", error);
-        Alert.alert('Authentication error');
+        Alert.alert("Authentication error");
       }
     } else {
-      Alert.alert('Authentication failed or cancelled');
+      Alert.alert("Authentication failed or cancelled");
     }
   };
 
   return (
     <View style={styles.container}>
       {loader && <Loader isLoading={loader} />}
-      <CustomText style={styles.title}>{t('auth.login')}</CustomText>
-      <CustomText style={styles.subTitle}>{t('auth.subTitle')}</CustomText>
+      <CustomText style={styles.title}>{t("auth.login")}</CustomText>
+      <CustomText style={styles.subTitle}>{t("auth.subTitle")}</CustomText>
       <Formik<LoginFormValues>
         innerRef={formikRef}
         initialValues={initialValues}
@@ -129,21 +152,21 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
         {({ handleChange, handleSubmit, values, errors, touched }) => (
           <Container>
             <Input
-              label={t('auth.email')}
-              placeholder={t('auth.email_placeholder')}
-              onChangeText={handleChange('email')}
+              label={t("auth.email")}
+              placeholder={t("auth.email_placeholder")}
+              onChangeText={handleChange("email")}
               value={values.email}
               keyboardType="email-address"
               autoCapitalize="none"
               error={touched.email ? errors.email : undefined}
               returnKeyType="next"
               onSubmitEditing={() => passwordRef?.current?.focus()}
-              submitBehavior={'submit'}
+              submitBehavior={"submit"}
             />
             <Input
-              label={t('auth.password')}
-              placeholder={t('auth.password_placeholder')}
-              onChangeText={handleChange('password')}
+              label={t("auth.password")}
+              placeholder={t("auth.password_placeholder")}
+              onChangeText={handleChange("password")}
               value={values.password}
               secureTextEntry
               autoCapitalize="none"
@@ -155,16 +178,18 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
             <View style={styles.forgotContainer}>
               <TouchableOpacity
                 activeOpacity={0.8}
-                onPress={() => navigation.navigate('ForgotPassword')}
+                onPress={() => navigation.navigate("ForgotPassword")}
               >
                 <CustomText style={styles.forgotText}>
-                  {t('auth.forgotPassword')}
+                  {t("auth.forgotPassword")}
                 </CustomText>
               </TouchableOpacity>
             </View>
-            <Button title={t('auth.btn_signin')} onPress={handleSubmit} />
+            <Button title={t("auth.btn_signin")} onPress={handleSubmit} />
             <Button
-              title={`Use ${biometricType === null ? "biometrics" : biometricType}`}
+              title={`Use ${
+                biometricType === null ? "biometrics" : biometricType
+              }`}
               onPress={handleBiometricLogin}
               disabled={!biometricAvailable}
             />

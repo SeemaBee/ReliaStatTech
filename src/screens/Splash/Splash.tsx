@@ -1,30 +1,32 @@
-import React, { useCallback, useEffect } from 'react';
-import { View } from 'react-native';
-import { changeLanguage } from 'common/helperFunctions';
-import { AppNavigationProp } from 'common/types/navigationTypes';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Language } from 'common/types/types';
-import useStyles from './Splash.styles';
-import { useDispatch } from 'react-redux';
-import { LocalDB } from 'services/database';
-import { setToken, setUser } from 'redux/features/authSlice';
+import React, { useCallback, useEffect } from "react";
+import { View } from "react-native";
+import { changeLanguage } from "common/helperFunctions";
+import { AppNavigationProp } from "common/types/navigationTypes";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Language } from "common/types/types";
+import useStyles from "./Splash.styles";
+import { useDispatch } from "react-redux";
+import { LocalDB } from "services/database";
+import { setToken, setUser } from "redux/features/authSlice";
 import {
   checkBiometricAvailability,
   triggerBiometricPrompt,
-} from 'utils/biometrics';
-import CustomText from 'common/components/text';
-import { Logo } from 'assets/svg';
+} from "utils/biometrics";
+import CustomText from "common/components/text";
+import { Logo } from "assets/svg";
+import { useTranslation } from "react-i18next";
 
 type Props = {
-  navigation: AppNavigationProp<'Splash'>;
+  navigation: AppNavigationProp<"Splash">;
 };
 
 const SplashScreen: React.FC<Props> = ({ navigation }) => {
   const styles = useStyles();
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const checkLanguage = async () => {
-    const lang = await AsyncStorage.getItem('language');
-    if (lang && lang !== 'en') changeLanguage(lang as Language);
+    const lang = await AsyncStorage.getItem("language");
+    if (lang && lang !== "en") changeLanguage(lang as Language);
   };
 
   useEffect(() => {
@@ -33,44 +35,47 @@ const SplashScreen: React.FC<Props> = ({ navigation }) => {
 
   const checkLoggedIn = useCallback(async () => {
     try {
-      const data = await LocalDB.getMany(['authToken', 'userData']);
+      const data = await LocalDB.getMany(["authToken", "userData", "userPIN"]);
       const token = data?.authToken;
       const userData = data?.userData;
-      // console.log(token);
-      // console.log(userData)
+      const userPIN = data?.userPIN;
+
       if (!token) {
         return navigation.reset({
           index: 0,
-          routes: [{ name: 'OnboardingNavigation' }],
+          routes: [{ name: "OnboardingNavigation" }],
         });
       }
       dispatch(setToken(token));
       const parsedUser = userData ? JSON.parse(userData) : null;
       if (parsedUser) dispatch(setUser(parsedUser));
-      const { available } = await checkBiometricAvailability();
-      if (!available) {
+      if (!userPIN) {
         return navigation.reset({
           index: 0,
-          routes: [{ name: 'DashboardNavigation' }],
+          routes: [{ name: "SetPin" }],
         });
       }
-      const success = await triggerBiometricPrompt();
-      if (success) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'DashboardNavigation' }],
-        });
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'OnboardingNavigation' }],
-        });
+
+      const { available } = await checkBiometricAvailability();
+
+      if (available) {
+        const success = await triggerBiometricPrompt();
+        if (success) {
+          return navigation.reset({
+            index: 0,
+            routes: [{ name: "DashboardNavigation" }],
+          });
+        }
       }
+      return navigation.reset({
+        index: 0,
+        routes: [{ name: "VerifyPin" }],
+      });
     } catch (error) {
-      console.error('Auth Check Error:', error);
+      console.error("Auth Check Error:", error);
       navigation.reset({
         index: 0,
-        routes: [{ name: 'OnboardingNavigation' }],
+        routes: [{ name: "OnboardingNavigation" }],
       });
     }
   }, [navigation, dispatch]);
@@ -89,7 +94,8 @@ const SplashScreen: React.FC<Props> = ({ navigation }) => {
         <Logo />
         <View style={styles.underline} />
         <CustomText style={styles.subTitle}>
-          Reliable Tracking. {'\n'}Secure Logistics.
+          {t("common.reliable_tracking")}. {"\n"}
+          {t("common.secure_logistics")}.
         </CustomText>
       </View>
     </View>

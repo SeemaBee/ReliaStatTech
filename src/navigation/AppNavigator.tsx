@@ -2,13 +2,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
 import { StackParamList } from 'common/types/navigationTypes';
 import SplashScreen from 'screens/Splash/Splash';
-import LoginScreen from 'screens/Auth/Login/Login';
-import HomeScreen from 'screens/Dashboard/Home/HomeScreen';
-import ForgotPassword from 'screens/Auth/ForgotPassword/ForgotPassword';
-import OtpScreen from 'screens/Auth/OtpScreen/OtpScreen';
-import ResetPassword from 'screens/Auth/ResetPassword/ResetPassword';
 import OnboardingNavigation from './OnboardingNavigation';
 import DashboardNavigation from './DashboardNavigation';
+import SetPin from 'screens/Biometrics/SetPin/SetPin';
+import VerifyPin from 'screens/Biometrics/VerifyPin/VerifyPin';
 
 const Stack = createNativeStackNavigator<StackParamList>();
 
@@ -20,6 +17,9 @@ const AppNavigator = () => {
         screenOptions={{ headerShown: false }}
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
+        <Stack.Screen name="SetPin" component={SetPin} />
+        <Stack.Screen name="VerifyPin" component={VerifyPin} />
+        
         <Stack.Screen
           name="OnboardingNavigation"
           component={OnboardingNavigation}
