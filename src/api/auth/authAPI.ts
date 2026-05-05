@@ -101,7 +101,7 @@ export const refreshTokenAPI = async (refresh_token: string) => {
   try {
     const response = await apiClient.post(
       ENDPOINTS.refreshToken,
-      refresh_token,
+      { refresh_token: refresh_token },
       {
         headers: {
           "Content-Type": "application/json",
@@ -111,5 +111,27 @@ export const refreshTokenAPI = async (refresh_token: string) => {
     return response.data;
   } catch (error: any) {
     throw new Error(error?.response?.data?.message ?? "Something went wrong");
+  }
+};
+
+export const checkTokenExpiryAPI = async (refresh_token: string) => {
+  const netState = await NetInfo.fetch();
+
+  if (!netState.isConnected) {
+    throw new Error("No internet connection");
+  }
+  try {
+    const response = await apiClient.post(
+      ENDPOINTS.tokenExpiry,
+      { refresh_token: refresh_token },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+    return response.data;
+  } catch (error: any) {
+    throw error;
   }
 };

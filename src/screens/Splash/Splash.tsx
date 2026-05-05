@@ -7,7 +7,7 @@ import { Language } from "common/types/types";
 import useStyles from "./Splash.styles";
 import { useDispatch } from "react-redux";
 import { LocalDB } from "services/database";
-import { setToken, setUser } from "redux/features/authSlice";
+import { logout, setToken, setUser } from "redux/features/authSlice";
 import {
   checkBiometricAvailability,
   triggerBiometricPrompt,
@@ -15,6 +15,7 @@ import {
 import CustomText from "common/components/text";
 import { Logo } from "assets/svg";
 import { useTranslation } from "react-i18next";
+import { checkTokenExpiryAPI, refreshTokenAPI } from "api/auth/authAPI";
 
 type Props = {
   navigation: AppNavigationProp<"Splash">;
@@ -33,20 +34,68 @@ const SplashScreen: React.FC<Props> = ({ navigation }) => {
     checkLanguage();
   }, []);
 
+  const refreshAccessToken = async (refreshToken: string) => {
+    try {
+      const res = await refreshTokenAPI(refreshToken);
+      return res?.data;
+    } catch (error: any) {
+      return null;
+    }
+  };
+
+  const isTokenExpired = async (token: string) => {
+    try {
+      await checkTokenExpiryAPI(token);
+      return false;
+    } catch (error: any) {
+      if (error?.response?.status === 401) {
+        return true;
+      }
+      return false;
+    }
+  };
+
   const checkLoggedIn = useCallback(async () => {
     try {
-      const data = await LocalDB.getMany(["authToken", "userData", "userPIN"]);
+      const data = await LocalDB.getMany([
+        "authToken",
+        "refreshToken",
+        "userData",
+        "userPIN",
+      ]);
       const token = data?.authToken;
+      const refreshToken = data?.refreshToken;
       const userData = data?.userData;
       const userPIN = data?.userPIN;
+      console.log(token, refreshToken);
 
-      if (!token) {
+      if (!token || !refreshToken) {
         return navigation.reset({
           index: 0,
           routes: [{ name: "OnboardingNavigation" }],
         });
       }
-      dispatch(setToken(token));
+      let activeToken = token;
+
+      if (await isTokenExpired(refreshToken)) {
+        const newTokens = await refreshAccessToken(refreshToken);
+
+        if (!newTokens || !newTokens?.access_token) {
+          await LocalDB.clear();
+          dispatch(logout());
+          return navigation.reset({
+            index: 0,
+            routes: [{ name: "OnboardingNavigation" }],
+          });
+        }
+
+        await LocalDB.setMany({
+          refreshToken: newTokens?.refresh_token,
+          authToken: newTokens?.access_token,
+        });
+        activeToken = newTokens?.access_token;
+      }
+      dispatch(setToken(activeToken));
       const parsedUser = userData ? JSON.parse(userData) : null;
       if (parsedUser) dispatch(setUser(parsedUser));
       if (!userPIN) {

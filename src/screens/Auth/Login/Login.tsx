@@ -73,7 +73,7 @@ const LoginScreen: React.FC<LoginProps> = ({ navigation }) => {
       const response = await loginAPI(data);
       // console.log(response, "====>Response");
       if (response?.success) {
-        const { refresh_token, token, user } = response?.data;
+        const { token, refresh_token, user } = response?.data;
         Toast.showWithGravity(
           response?.message || "Login successful",
           Toast.LONG,
