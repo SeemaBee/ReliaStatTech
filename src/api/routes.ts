@@ -1,5 +1,5 @@
-export const BASE_URL = "http://172.16.123.67:8000/api/mobile/v1/";
-export const IMAGE_URL = "http://172.16.123.67:8000";
+export const BASE_URL = "http://172.16.123.70:8000/api/mobile/v1/";
+export const IMAGE_URL = "http://172.16.123.70:8000";
 
 export const ENDPOINTS = {
   login: "login",

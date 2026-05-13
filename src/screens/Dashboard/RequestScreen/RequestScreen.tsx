@@ -99,6 +99,12 @@ const RequestScreen: React.FC<Props> = ({ navigation, route }) => {
       console.log(response, "=======>AcceptRequest");
       if (response?.success) {
         navigation.navigate("PickupConfirmation");
+      } else {
+        Toast.showWithGravity(
+          response?.message || "Something went wrong",
+          Toast.LONG,
+          Toast.BOTTOM,
+        );
       }
     } catch (error: any) {
       Toast.showWithGravity(
@@ -172,7 +178,12 @@ const RequestScreen: React.FC<Props> = ({ navigation, route }) => {
             {requestDetails?.container_count}
           </CustomText>
         </View>
-        <Button title={t("action.accept")} onPress={() => acceptJobRequest()} />
+        {requestDetails?.status === "pending" && (
+          <Button
+            title={t("action.accept")}
+            onPress={() => acceptJobRequest()}
+          />
+        )}
       </ScrollView>
     </View>
   );
