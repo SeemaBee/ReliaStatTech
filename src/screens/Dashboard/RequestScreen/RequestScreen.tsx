@@ -77,8 +77,8 @@ const RequestScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [getDeliverItemDetails]);
 
   const acceptJobRequest = async () => {
-    navigation.navigate("PickupConfirmation");
-    return;
+    // navigation.navigate("PickupConfirmation");
+    // return;
     try {
       setLoader(true);
       const location = await getCurrentLocation();
@@ -96,15 +96,15 @@ const RequestScreen: React.FC<Props> = ({ navigation, route }) => {
       };
       console.log(data);
       const response = await acceptRequestAPI(id, data);
-      console.log(response, "=======>AcceptRequest");
+      // console.log(response, "=======>AcceptRequest");
       if (response?.success) {
-        navigation.navigate("PickupConfirmation");
-      } else {
         Toast.showWithGravity(
           response?.message || "Something went wrong",
           Toast.LONG,
           Toast.BOTTOM,
         );
+        dispatch(setRequestData(response?.data));
+        navigation.navigate("PickupConfirmation");
       }
     } catch (error: any) {
       Toast.showWithGravity(
